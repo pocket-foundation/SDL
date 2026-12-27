@@ -922,6 +922,7 @@ enable_video_x11_xrandr
 enable_video_x11_scrnsaver
 enable_video_x11_xshape
 enable_video_vivante
+enable_video_fbegl
 enable_video_cocoa
 enable_video_metal
 enable_render_metal
@@ -25238,6 +25239,26 @@ printf "%s\n" "#define SDL_VIDEO_DRIVER_X11_XSHAPE 1" >>confdefs.h
     fi
 }
 
+CheckFBEGLVideo()
+{
+    # Check whether --enable-video-fbegl was given.
+if test ${enable_video_fbegl+y}
+then :
+  enableval=$enable_video_fbegl;
+else $as_nop
+  enable_video_fbegl=no
+fi
+
+    if test x$enable_video = xyes -a x$enable_video_fbegl = xyes -a x$video_opengl_egl = xyes; then
+
+printf "%s\n" "#define SDL_VIDEO_DRIVER_FBEGL 1" >>confdefs.h
+
+        SOURCES="$SOURCES $srcdir/src/video/fbegl/*.c"
+        SUMMARY_video="${SUMMARY_video} mali(fbegl)"
+        have_video=yes
+    fi
+}
+
 CheckVivanteVideo()
 {
     # Check whether --enable-video-vivante was given.
@@ -28675,6 +28696,7 @@ printf "%s\n" "#define SDL_VIDEO_DRIVER_ANDROID 1" >>confdefs.h
         CheckLinuxVersion
         CheckRPATH
         CheckVivanteVideo
+        CheckFBEGLVideo
 
         # Set up files for the misc library
         if test x$enable_misc = xyes; then

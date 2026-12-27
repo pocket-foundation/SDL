@@ -2251,6 +2251,20 @@ CheckVivanteVideo()
     fi
 }
 
+dnl PocketOS: fbdev EGL driver ("mali") for the PowerVR NULL window system
+CheckFBEGLVideo()
+{
+    AC_ARG_ENABLE(video-fbegl,
+[AS_HELP_STRING([--enable-video-fbegl], [use the fbdev EGL (mali) video driver [default=no]])],
+                  , enable_video_fbegl=no)
+    if test x$enable_video = xyes -a x$enable_video_fbegl = xyes -a x$video_opengl_egl = xyes; then
+        AC_DEFINE(SDL_VIDEO_DRIVER_FBEGL, 1, [ ])
+        SOURCES="$SOURCES $srcdir/src/video/fbegl/*.c"
+        SUMMARY_video="${SUMMARY_video} mali(fbegl)"
+        have_video=yes
+    fi
+}
+
 dnl Set up the Haiku video driver if enabled
 CheckHaikuVideo()
 {
@@ -3851,6 +3865,7 @@ case "$host" in
         CheckLinuxVersion
         CheckRPATH
         CheckVivanteVideo
+        CheckFBEGLVideo
 
         # Set up files for the misc library
         if test x$enable_misc = xyes; then
