@@ -28,7 +28,7 @@
 
 /* without the thread, you will detect devices on startup, but will not get futher hotplug events. But that might be okay. */
 #ifndef SDL_ALSA_HOTPLUG_THREAD
-#define SDL_ALSA_HOTPLUG_THREAD 1
+#define SDL_ALSA_HOTPLUG_THREAD 0
 #endif
 
 /* Allow access to a raw mixing buffer */
